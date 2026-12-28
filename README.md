@@ -27,7 +27,7 @@ For detailed installation steps and safety precautions, refer to the comprehensi
 
 ## 📁 Files in This Repository
 
-- `pzmac004t.yaml`: Main ESPHome configuration file.
+- `pzemac004t.yaml`: Main ESPHome configuration file.
 - `secrets.yaml` (not included): Contains your Wi-Fi credentials and other sensitive information.
 
 ## 🔐 Sample `secrets.yaml`
@@ -37,17 +37,25 @@ Create a `secrets.yaml` file in your ESPHome directory with the following conten
 ```yaml
 wifi_ssid: "YourWiFiSSID"
 wifi_password: "YourWiFiPassword"
+api_encryption_key: "Replace with a unique base64-encoded 32-byte key"
+ota_password: "Replace with a unique password"
+fallback_password: "Replace with a different strong password"
 ```
 
+When upgrading, move your existing API key and OTA password to the new entries before flashing.
+Replace the previous shared fallback password. Keep secrets.yaml out of Git.
+Validate locally with `esphome config pzemac004t.yaml`. CI uses synthetic values and never uploads firmware.
+
 ## ⚙️ Configuration Overview
+
 - **UART Interface**: Facilitates Modbus communication with the PZEM-004T.
 - **Sensors Exposed**:
   - Voltage (V)
-  - Current (A) ￼
-  - Power (W) ￼
+  - Current (A)
+  - Power (W)
   - Energy (kWh)
   - Frequency (Hz)
-  - Power Factor (%) ￼
+  - Power Factor (%)
 - **Web Interface**: Enabled on port 80 for real-time monitoring.
 - **OTA Updates**: Supports over-the-air updates for easy maintenance.
 - **Home Assistant Integration**: Seamless integration via the native API.
@@ -55,7 +63,7 @@ wifi_password: "YourWiFiPassword"
 ## 🚀 Usage Instructions
 
 1. **Flashing the Firmware**:
-   - Use ESPHome to compile and upload the pzmac004t.yaml configuration to your ESP8266 device.
+   - Use ESPHome to compile and upload the pzemac004t.yaml configuration to your ESP8266 device.
 
 2. **Hardware Setup**:
    - Connect the PZEM-004T module to the ESP8266 as per the wiring instructions above.
